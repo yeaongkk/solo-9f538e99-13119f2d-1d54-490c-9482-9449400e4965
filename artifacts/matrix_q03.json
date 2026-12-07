@@ -1,11 +1,11 @@
 {
   "ok": true,
-  "query_id": "90e7bed1f243",
+  "query_id": "3533739dbe46",
   "region": "华东",
   "preload_quota": 3,
-  "elapsed_ms": 1501.3,
-  "dim_barrier_ms": 1501.18,
-  "preload_wall_ms": 769.27,
+  "elapsed_ms": 1500.89,
+  "dim_barrier_ms": 1500.62,
+  "preload_wall_ms": 752.58,
   "selected_count": 4,
   "total_sales_amount": 770936.28,
   "stores": [
@@ -19,8 +19,10 @@
       "file_name": "S001.csv",
       "read_phase": "preload",
       "quota_charged": true,
-      "read_duration_ms": 254.29,
-      "cache_hit": true
+      "read_duration_ms": 250.69,
+      "cache_hit": true,
+      "read_mode": "incremental",
+      "bytes_read": 0
     },
     {
       "store_id": "S003",
@@ -32,8 +34,10 @@
       "file_name": "S003.csv",
       "read_phase": "preload",
       "quota_charged": true,
-      "read_duration_ms": 258.02,
-      "cache_hit": true
+      "read_duration_ms": 250.48,
+      "cache_hit": true,
+      "read_mode": "incremental",
+      "bytes_read": 0
     },
     {
       "store_id": "S005",
@@ -45,8 +49,10 @@
       "file_name": "S005.csv",
       "read_phase": "preload",
       "quota_charged": true,
-      "read_duration_ms": 256.78,
-      "cache_hit": true
+      "read_duration_ms": 251.08,
+      "cache_hit": true,
+      "read_mode": "incremental",
+      "bytes_read": 0
     },
     {
       "store_id": "S008",
@@ -58,8 +64,10 @@
       "file_name": "S008.csv",
       "read_phase": "confirmed",
       "quota_charged": false,
-      "read_duration_ms": 254.46,
-      "cache_hit": false
+      "read_duration_ms": 250.99,
+      "cache_hit": false,
+      "read_mode": "incremental",
+      "bytes_read": 0
     }
   ],
   "read_files": [
@@ -68,6 +76,7 @@
     "S005.csv",
     "S008.csv"
   ],
+  "total_bytes_read": 0,
   "detail_reads": [
     {
       "store_id": "S001",
@@ -77,8 +86,10 @@
       "quota_charged": true,
       "ok": true,
       "selected_after_dim": true,
-      "duration_ms": 254.29,
-      "error": null
+      "duration_ms": 250.69,
+      "error": null,
+      "read_mode": "incremental",
+      "bytes_read": 0
     },
     {
       "store_id": "S003",
@@ -88,8 +99,10 @@
       "quota_charged": true,
       "ok": true,
       "selected_after_dim": true,
-      "duration_ms": 258.02,
-      "error": null
+      "duration_ms": 250.48,
+      "error": null,
+      "read_mode": "incremental",
+      "bytes_read": 0
     },
     {
       "store_id": "S005",
@@ -99,8 +112,10 @@
       "quota_charged": true,
       "ok": true,
       "selected_after_dim": true,
-      "duration_ms": 256.78,
-      "error": null
+      "duration_ms": 251.08,
+      "error": null,
+      "read_mode": "incremental",
+      "bytes_read": 0
     },
     {
       "store_id": "S008",
@@ -110,8 +125,10 @@
       "quota_charged": false,
       "ok": true,
       "selected_after_dim": true,
-      "duration_ms": 254.46,
-      "error": null
+      "duration_ms": 250.99,
+      "error": null,
+      "read_mode": "incremental",
+      "bytes_read": 0
     }
   ],
   "attempts": [
@@ -122,8 +139,8 @@
       "phase": "dim",
       "quota_charged": false,
       "ok": true,
-      "start_offset_ms": 0.26,
-      "duration_ms": 200.82,
+      "start_offset_ms": 0.43,
+      "duration_ms": 200.3,
       "error": null
     },
     {
@@ -133,8 +150,8 @@
       "phase": "preload",
       "quota_charged": true,
       "ok": true,
-      "start_offset_ms": 0.27,
-      "duration_ms": 254.29,
+      "start_offset_ms": 0.44,
+      "duration_ms": 250.69,
       "error": null
     },
     {
@@ -144,8 +161,8 @@
       "phase": "confirmed",
       "quota_charged": false,
       "ok": true,
-      "start_offset_ms": 201.13,
-      "duration_ms": 254.46,
+      "start_offset_ms": 200.79,
+      "duration_ms": 250.99,
       "error": null
     },
     {
@@ -155,8 +172,8 @@
       "phase": "preload",
       "quota_charged": true,
       "ok": true,
-      "start_offset_ms": 254.62,
-      "duration_ms": 258.02,
+      "start_offset_ms": 251.23,
+      "duration_ms": 250.48,
       "error": null
     },
     {
@@ -166,8 +183,8 @@
       "phase": "preload",
       "quota_charged": true,
       "ok": true,
-      "start_offset_ms": 512.7,
-      "duration_ms": 256.78,
+      "start_offset_ms": 501.82,
+      "duration_ms": 251.08,
       "error": null
     },
     {
@@ -177,8 +194,8 @@
       "phase": "dim",
       "quota_charged": false,
       "ok": true,
-      "start_offset_ms": 0.24,
-      "duration_ms": 1500.87,
+      "start_offset_ms": 0.4,
+      "duration_ms": 1500.12,
       "error": null
     }
   ],

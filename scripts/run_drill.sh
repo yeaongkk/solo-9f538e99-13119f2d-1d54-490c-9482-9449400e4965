@@ -44,6 +44,8 @@ if [[ "$MODE" == "compose" ]]; then
   wait_health "$BASE_URL"
   echo "==> [3/3] 运行演练矩阵与故障试跑"
   python3 scripts/drill_matrix.py "$BASE_URL"
+  echo "==> [增量] 分段补录 / 换档 / 读失败试跑（宿主机改 ./data，容器即见）"
+  python3 scripts/drill_incremental.py "$BASE_URL" --data-dir ./data
   echo
   echo "完成。Swagger 文档: $BASE_URL/docs ；产物: $ROOT/artifacts/"
   echo "查看日志: docker compose logs -f drill-api ；停止: docker compose down"
@@ -59,6 +61,8 @@ elif [[ "$MODE" == "local" ]]; then
   wait_health "$BASE_URL"
   echo "==> [3/3] 运行演练矩阵与故障试跑"
   python3 scripts/drill_matrix.py "$BASE_URL"
+  echo "==> [增量] 分段补录 / 换档 / 读失败试跑"
+  python3 scripts/drill_incremental.py "$BASE_URL" --data-dir ./data
 else
   echo "未知模式: $MODE（支持 compose | local）" >&2
   exit 2

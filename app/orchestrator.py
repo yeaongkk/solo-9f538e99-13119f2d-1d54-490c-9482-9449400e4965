@@ -306,6 +306,8 @@ class QueryOrchestrator:
                 quota_charged=outcome.quota_charged,
                 read_duration_ms=round(outcome.duration_ms, 2),
                 cache_hit=(outcome.phase == "preload" and outcome.ok),
+                read_mode=outcome.agg.read_mode,  # type: ignore[arg-type]
+                bytes_read=outcome.agg.bytes_read,
             ))
 
         if failed_selected:
@@ -332,6 +334,9 @@ class QueryOrchestrator:
                 selected_after_dim=(self.status.get(sid) == STATUS_SELECTED),
                 duration_ms=round(outcome.duration_ms, 2),
                 error=outcome.error,
+                read_mode=(outcome.agg.read_mode  # type: ignore[arg-type]
+                           if outcome.agg is not None else None),
+                bytes_read=outcome.agg.bytes_read if outcome.agg is not None else 0,
             ))
         return infos
 
@@ -373,6 +378,7 @@ class QueryOrchestrator:
             total_sales_amount=total,
             stores=stores,
             read_files=sorted({d.file_name for d in detail_infos}),
+            total_bytes_read=sum(d.bytes_read for d in detail_infos),
             detail_reads=detail_infos,
             attempts=self.attempts,
             preload_summary=self._preload_summary(),

@@ -32,12 +32,17 @@ from .scenarios import SCENARIO_DESCRIPTIONS, apply_scenario
 
 app = FastAPI(
     title="门店维表迟到 · 销售明细预读额度演练",
-    version="1.0.0",
+    version="1.1.0",
     description=(
         "门店维表拆成两片、每店一份销售明细。在 **POST /api/query** 填写地区与预读额度：\n\n"
         "- 维表未齐时，预读循环按额度尝试打开尚未确认入选的明细，发起一次扣 1 额度，失败也扣；\n"
         "- 维表确认不入选的门店不再发起读取；每店只读取/汇总一次；\n"
         "- 任一分片或入选明细失败 -> 整次查询 502；未入选坏文件不影响结果。\n\n"
+        "**增量汇总（跨查询）**：门店补录流水只追加单行 CSV，财务重查时同一份明细只读"
+        "尚未汇总的字节（首次/换档后全量）；末尾行写出换行符后才计入；更正由上游整份"
+        "原子替换，换档后即使同名等长也重算；每份明细本次实读字节数见响应 "
+        "`detail_reads[].bytes_read` 与 `total_bytes_read`；缓存状态见 "
+        "`GET /control/cache`，可用 `POST /control/cache/reset` 清空。\n\n"
         "可用 `/control/*` 独立设置两片维表或任一明细的延迟/故障，或直接套用场景预设。"
     ),
 )
@@ -149,6 +154,20 @@ async def reset_faults() -> dict[str, object]:
     fault_registry.reset()
     return {"reset": True,
             "faults": fault_registry.snapshot(sales_mod.list_detail_store_ids())}
+
+
+# ---------------------------------------------------------------- 增量汇总缓存
+@app.get("/control/cache", tags=["增量汇总缓存"],
+         summary="查看各明细文件的增量汇总缓存（版本/世代/已汇总偏移/累计值）")
+async def get_incremental_cache() -> dict[str, object]:
+    return {"entries": sales_mod.incremental_cache.snapshot()}
+
+
+@app.post("/control/cache/reset", tags=["增量汇总缓存"],
+          summary="清空增量汇总缓存（下次查询对各明细重新全量汇总）")
+async def reset_incremental_cache() -> dict[str, object]:
+    sales_mod.incremental_cache.reset()
+    return {"reset": True, "entries": {}}
 
 
 @app.post("/control/scenarios/{name}", tags=["故障注入"],

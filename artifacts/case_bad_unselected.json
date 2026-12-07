@@ -1,11 +1,11 @@
 {
   "ok": true,
-  "query_id": "545bcefcc4a0",
+  "query_id": "12ca157896ba",
   "region": "华东",
   "preload_quota": 4,
-  "elapsed_ms": 1401.41,
-  "dim_barrier_ms": 1401.25,
-  "preload_wall_ms": 765.93,
+  "elapsed_ms": 1401.36,
+  "dim_barrier_ms": 1401.12,
+  "preload_wall_ms": 751.29,
   "selected_count": 4,
   "total_sales_amount": 770936.28,
   "stores": [
@@ -19,8 +19,10 @@
       "file_name": "S001.csv",
       "read_phase": "preload",
       "quota_charged": true,
-      "read_duration_ms": 255.66,
-      "cache_hit": true
+      "read_duration_ms": 250.72,
+      "cache_hit": true,
+      "read_mode": "incremental",
+      "bytes_read": 0
     },
     {
       "store_id": "S003",
@@ -32,8 +34,10 @@
       "file_name": "S003.csv",
       "read_phase": "preload",
       "quota_charged": true,
-      "read_duration_ms": 255.87,
-      "cache_hit": true
+      "read_duration_ms": 250.5,
+      "cache_hit": true,
+      "read_mode": "incremental",
+      "bytes_read": 0
     },
     {
       "store_id": "S005",
@@ -45,8 +49,10 @@
       "file_name": "S005.csv",
       "read_phase": "preload",
       "quota_charged": true,
-      "read_duration_ms": 254.11,
-      "cache_hit": true
+      "read_duration_ms": 249.78,
+      "cache_hit": true,
+      "read_mode": "incremental",
+      "bytes_read": 0
     },
     {
       "store_id": "S008",
@@ -58,8 +64,10 @@
       "file_name": "S008.csv",
       "read_phase": "confirmed",
       "quota_charged": false,
-      "read_duration_ms": 258.84,
-      "cache_hit": false
+      "read_duration_ms": 251.0,
+      "cache_hit": false,
+      "read_mode": "incremental",
+      "bytes_read": 0
     }
   ],
   "read_files": [
@@ -69,6 +77,7 @@
     "S007.csv",
     "S008.csv"
   ],
+  "total_bytes_read": 0,
   "detail_reads": [
     {
       "store_id": "S001",
@@ -78,8 +87,10 @@
       "quota_charged": true,
       "ok": true,
       "selected_after_dim": true,
-      "duration_ms": 255.66,
-      "error": null
+      "duration_ms": 250.72,
+      "error": null,
+      "read_mode": "incremental",
+      "bytes_read": 0
     },
     {
       "store_id": "S003",
@@ -89,8 +100,10 @@
       "quota_charged": true,
       "ok": true,
       "selected_after_dim": true,
-      "duration_ms": 255.87,
-      "error": null
+      "duration_ms": 250.5,
+      "error": null,
+      "read_mode": "incremental",
+      "bytes_read": 0
     },
     {
       "store_id": "S005",
@@ -100,8 +113,10 @@
       "quota_charged": true,
       "ok": true,
       "selected_after_dim": true,
-      "duration_ms": 254.11,
-      "error": null
+      "duration_ms": 249.78,
+      "error": null,
+      "read_mode": "incremental",
+      "bytes_read": 0
     },
     {
       "store_id": "S007",
@@ -112,7 +127,9 @@
       "ok": false,
       "selected_after_dim": false,
       "duration_ms": 0.02,
-      "error": "DetailReadError: 明细文件 S007.csv 读取失败（故障注入 fail=true）"
+      "error": "DetailReadError: 明细文件 S007.csv 读取失败（故障注入 fail=true）",
+      "read_mode": null,
+      "bytes_read": 0
     },
     {
       "store_id": "S008",
@@ -122,8 +139,10 @@
       "quota_charged": false,
       "ok": true,
       "selected_after_dim": true,
-      "duration_ms": 258.84,
-      "error": null
+      "duration_ms": 251.0,
+      "error": null,
+      "read_mode": "incremental",
+      "bytes_read": 0
     }
   ],
   "attempts": [
@@ -134,8 +153,8 @@
       "phase": "dim",
       "quota_charged": false,
       "ok": true,
-      "start_offset_ms": 0.3,
-      "duration_ms": 100.75,
+      "start_offset_ms": 0.38,
+      "duration_ms": 100.81,
       "error": null
     },
     {
@@ -145,8 +164,8 @@
       "phase": "preload",
       "quota_charged": true,
       "ok": true,
-      "start_offset_ms": 0.31,
-      "duration_ms": 255.66,
+      "start_offset_ms": 0.4,
+      "duration_ms": 250.72,
       "error": null
     },
     {
@@ -156,8 +175,8 @@
       "phase": "confirmed",
       "quota_charged": false,
       "ok": true,
-      "start_offset_ms": 101.1,
-      "duration_ms": 258.84,
+      "start_offset_ms": 101.24,
+      "duration_ms": 251.0,
       "error": null
     },
     {
@@ -167,8 +186,8 @@
       "phase": "preload",
       "quota_charged": true,
       "ok": true,
-      "start_offset_ms": 256.04,
-      "duration_ms": 255.87,
+      "start_offset_ms": 251.19,
+      "duration_ms": 250.5,
       "error": null
     },
     {
@@ -178,8 +197,8 @@
       "phase": "preload",
       "quota_charged": true,
       "ok": true,
-      "start_offset_ms": 511.98,
-      "duration_ms": 254.11,
+      "start_offset_ms": 501.77,
+      "duration_ms": 249.78,
       "error": null
     },
     {
@@ -189,7 +208,7 @@
       "phase": "preload",
       "quota_charged": true,
       "ok": false,
-      "start_offset_ms": 766.17,
+      "start_offset_ms": 751.62,
       "duration_ms": 0.02,
       "error": "DetailReadError: 明细文件 S007.csv 读取失败（故障注入 fail=true）"
     },
@@ -200,8 +219,8 @@
       "phase": "dim",
       "quota_charged": false,
       "ok": true,
-      "start_offset_ms": 0.28,
-      "duration_ms": 1400.88,
+      "start_offset_ms": 0.36,
+      "duration_ms": 1400.67,
       "error": null
     }
   ],

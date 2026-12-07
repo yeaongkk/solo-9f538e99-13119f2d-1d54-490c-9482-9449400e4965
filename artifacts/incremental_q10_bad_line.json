@@ -1,0 +1,134 @@
+{
+  "ok": false,
+  "query_id": "d7b16e3a1bfc",
+  "region": "华东",
+  "preload_quota": 0,
+  "elapsed_ms": 2.06,
+  "error": "入选门店明细读取失败，整次查询报错：S003",
+  "failed_targets": [
+    "S003"
+  ],
+  "attempts": [
+    {
+      "seq": 1,
+      "target_type": "dim_shard",
+      "target": "0",
+      "phase": "dim",
+      "quota_charged": false,
+      "ok": true,
+      "start_offset_ms": 0.18,
+      "duration_ms": 0.38,
+      "error": null
+    },
+    {
+      "seq": 2,
+      "target_type": "dim_shard",
+      "target": "1",
+      "phase": "dim",
+      "quota_charged": false,
+      "ok": true,
+      "start_offset_ms": 0.22,
+      "duration_ms": 0.81,
+      "error": null
+    },
+    {
+      "seq": 3,
+      "target_type": "detail",
+      "target": "S005",
+      "phase": "confirmed",
+      "quota_charged": false,
+      "ok": true,
+      "start_offset_ms": 0.6,
+      "duration_ms": 1.1,
+      "error": null
+    },
+    {
+      "seq": 4,
+      "target_type": "detail",
+      "target": "S001",
+      "phase": "confirmed",
+      "quota_charged": false,
+      "ok": true,
+      "start_offset_ms": 0.59,
+      "duration_ms": 1.14,
+      "error": null
+    },
+    {
+      "seq": 5,
+      "target_type": "detail",
+      "target": "S003",
+      "phase": "confirmed",
+      "quota_charged": false,
+      "ok": false,
+      "start_offset_ms": 0.6,
+      "duration_ms": 1.29,
+      "error": "DetailReadError: 坏行（第 1 行）：列数 2 != 6：['BROKEN', 'LINE']"
+    },
+    {
+      "seq": 6,
+      "target_type": "detail",
+      "target": "S008",
+      "phase": "confirmed",
+      "quota_charged": false,
+      "ok": true,
+      "start_offset_ms": 1.04,
+      "duration_ms": 0.98,
+      "error": null
+    }
+  ],
+  "detail_reads": [
+    {
+      "store_id": "S001",
+      "file_name": "S001.csv",
+      "detail_file": "/workspace/data/sales/S001.csv",
+      "phase": "confirmed",
+      "quota_charged": false,
+      "ok": true,
+      "selected_after_dim": true,
+      "duration_ms": 1.14,
+      "error": null,
+      "read_mode": "incremental",
+      "bytes_read": 0
+    },
+    {
+      "store_id": "S003",
+      "file_name": "S003.csv",
+      "detail_file": "/workspace/data/sales/S003.csv",
+      "phase": "confirmed",
+      "quota_charged": false,
+      "ok": false,
+      "selected_after_dim": true,
+      "duration_ms": 1.29,
+      "error": "DetailReadError: 坏行（第 1 行）：列数 2 != 6：['BROKEN', 'LINE']",
+      "read_mode": null,
+      "bytes_read": 0
+    },
+    {
+      "store_id": "S005",
+      "file_name": "S005.csv",
+      "detail_file": "/workspace/data/sales/S005.csv",
+      "phase": "confirmed",
+      "quota_charged": false,
+      "ok": true,
+      "selected_after_dim": true,
+      "duration_ms": 1.1,
+      "error": null,
+      "read_mode": "incremental",
+      "bytes_read": 0
+    },
+    {
+      "store_id": "S008",
+      "file_name": "S008.csv",
+      "detail_file": "/workspace/data/sales/S008.csv",
+      "phase": "confirmed",
+      "quota_charged": false,
+      "ok": true,
+      "selected_after_dim": true,
+      "duration_ms": 0.98,
+      "error": null,
+      "read_mode": "incremental",
+      "bytes_read": 0
+    }
+  ],
+  "quota_used": 0
+}

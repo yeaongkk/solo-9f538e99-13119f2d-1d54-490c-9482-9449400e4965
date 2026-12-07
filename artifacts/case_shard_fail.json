@@ -1,9 +1,9 @@
 {
   "ok": false,
-  "query_id": "9202394dd3d9",
+  "query_id": "1a591034f1ab",
   "region": "华东",
   "preload_quota": 0,
-  "elapsed_ms": 50.63,
+  "elapsed_ms": 50.55,
   "error": "维表分片读取失败，整次查询中止：维表分片 1 读取失败（故障注入 fail=true）",
   "failed_targets": [
     "1"
@@ -16,41 +16,41 @@
       "phase": "dim",
       "quota_charged": false,
       "ok": true,
-      "start_offset_ms": 0.23,
-      "duration_ms": 0.32,
+      "start_offset_ms": 0.29,
+      "duration_ms": 0.3,
       "error": null
     },
     {
       "seq": 2,
       "target_type": "detail",
-      "target": "S001",
+      "target": "S003",
       "phase": "confirmed",
       "quota_charged": false,
       "ok": true,
-      "start_offset_ms": 0.59,
-      "duration_ms": 5.6,
+      "start_offset_ms": 0.63,
+      "duration_ms": 0.35,
       "error": null
     },
     {
       "seq": 3,
       "target_type": "detail",
-      "target": "S005",
+      "target": "S001",
       "phase": "confirmed",
       "quota_charged": false,
       "ok": true,
-      "start_offset_ms": 0.61,
-      "duration_ms": 11.14,
+      "start_offset_ms": 0.62,
+      "duration_ms": 0.46,
       "error": null
     },
     {
       "seq": 4,
       "target_type": "detail",
-      "target": "S003",
+      "target": "S005",
       "phase": "confirmed",
       "quota_charged": false,
       "ok": true,
-      "start_offset_ms": 0.6,
-      "duration_ms": 18.66,
+      "start_offset_ms": 0.64,
+      "duration_ms": 0.48,
       "error": null
     },
     {
@@ -60,8 +60,8 @@
       "phase": "dim",
       "quota_charged": false,
       "ok": false,
-      "start_offset_ms": 0.3,
-      "duration_ms": 50.19,
+      "start_offset_ms": 0.35,
+      "duration_ms": 50.02,
       "error": "DimShardError: 维表分片 1 读取失败（故障注入 fail=true）"
     }
   ],
@@ -74,8 +74,10 @@
       "quota_charged": false,
       "ok": true,
       "selected_after_dim": true,
-      "duration_ms": 5.6,
-      "error": null
+      "duration_ms": 0.46,
+      "error": null,
+      "read_mode": "incremental",
+      "bytes_read": 0
     },
     {
       "store_id": "S003",
@@ -85,8 +87,10 @@
       "quota_charged": false,
       "ok": true,
       "selected_after_dim": true,
-      "duration_ms": 18.66,
-      "error": null
+      "duration_ms": 0.35,
+      "error": null,
+      "read_mode": "incremental",
+      "bytes_read": 0
     },
     {
       "store_id": "S005",
@@ -96,8 +100,10 @@
       "quota_charged": false,
       "ok": true,
       "selected_after_dim": true,
-      "duration_ms": 11.14,
-      "error": null
+      "duration_ms": 0.48,
+      "error": null,
+      "read_mode": "incremental",
+      "bytes_read": 0
     }
   ],
   "quota_used": 0

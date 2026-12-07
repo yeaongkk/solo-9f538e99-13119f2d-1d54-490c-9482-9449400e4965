@@ -50,6 +50,10 @@ class StoreSales(BaseModel):
     quota_charged: bool = Field(description="这次读取发起时是否扣减了预读额度")
     read_duration_ms: float
     cache_hit: bool = Field(description="入选结果是否直接复用了预读成功的结果（无需二次读取）")
+    read_mode: Literal["full", "incremental"] = Field(
+        description="full=首次或换档后全量汇总；incremental=从已汇总偏移续读新增字节"
+    )
+    bytes_read: int = Field(description="本次为该店明细实际从磁盘读取的字节数（续读只读尚未汇总的字节）")
 
 
 class DetailReadInfo(BaseModel):
@@ -63,6 +67,12 @@ class DetailReadInfo(BaseModel):
     selected_after_dim: bool = Field(description="两片维表齐后该店是否被判定为入选")
     duration_ms: float
     error: str | None = None
+    read_mode: Literal["full", "incremental"] | None = Field(
+        default=None, description="本次汇总方式：full=全量；incremental=增量续读；读取失败为 null"
+    )
+    bytes_read: int = Field(
+        default=0, description="本次实读字节数（含尚未计入的半截行）；读取失败为 0"
+    )
 
 
 class AttemptEvent(BaseModel):
@@ -100,6 +110,7 @@ class QueryResponse(BaseModel):
     total_sales_amount: float
     stores: list[StoreSales]
     read_files: list[str] = Field(description="本次查询实际发起过读取的全部明细文件名（含未入选/失败）")
+    total_bytes_read: int = Field(description="本次查询全部明细实读字节数之和（增量续读时远小于文件总大小）")
     detail_reads: list[DetailReadInfo]
     attempts: list[AttemptEvent]
     preload_summary: PreloadSummary

@@ -6,6 +6,10 @@
 销售额、实际发起过读取的明细文件清单和全链路耗时；并支持对两片维表、任一份明细单独
 注入延迟或故障，验证额度扣费与失败传播语义。
 
+1.1 版新增**跨查询增量汇总**：门店补录流水只追加单行 CSV，财务重查地区日结时
+同一份明细只读「尚未汇总的字节」（首次/换档后全量）；更正由上游整份原子替换，
+换档后即使同名等长也重算；每份明细本次实读字节数随响应返回。
+
 ## 1. 数据布局（固定 8 店，确定性生成）
 
 ```
@@ -51,6 +55,28 @@ python3 scripts/generate_data.py [--rows 2000] [--seed 20261206]
 - **两片维表可独立设置延迟/故障**，每份明细也可单独设置；另有全局默认明细扫描延迟，
   用来在本地放大“扫描大文件”的耗时差，让额度收益可测量。
 
+### 2.1 跨查询增量汇总（1.1 新增）
+
+门店只补录几条流水时，财务重查地区日结可以沿用已算好的部分：
+
+- **首次全量、续查增量**：进程内缓存记录每份明细的「文件版本 + 已汇总字节偏移 +
+  累计聚合（整数分）」。同一份文件续查只读 `[已汇总偏移, 起读时文件长度)` 的新增字节；
+  无新增时本次实读 0 字节。
+- **追加与更正的约定**：明细按现有单行 CSV 格式追加（行尾 `\r\n`，与生成器一致）；
+  更正由上游整份原子替换（先写临时文件再 `rename` 换档）。
+- **换档必重算**：文件版本 = `(st_dev, st_ino)`，原子替换换 inode，**即使同名等长**
+  也视为新版本整份重算；文件变短（原地截断）同样触发全量。
+- **末尾行写出换行符后才计入**：每次只汇总到最后一个 `\n` 为止的完整行，半截行
+  留在原偏移之后，等补出换行符的下次续读才计入。
+- **版本与时序**：每次汇总以起读时 stat 的版本与字节长度为准；读完后复核 stat，
+  读取期间文件变化则作废重读（限 3 次）；缓存世代单调递增，**旧版读取晚完成的
+  提交一律拒绝**，不覆盖新版汇总。
+- **失败保留续读位置**：坏行或读盘失败（含故障注入）时不提交缓存，偏移保持不动；
+  预读、扣额、失败传播规则与原来完全一致。
+- **响应可见**：`detail_reads[].bytes_read` / `stores[].bytes_read` 标出每份明细
+  本次实读字节数，`read_mode` 区分 `full` / `incremental`，顶层 `total_bytes_read`
+  为本次合计；`GET /control/cache` 查看缓存状态，`POST /control/cache/reset` 清空。
+
 并发模型：维表加载、确认后读取、预读均为 `asyncio` 任务；阻塞的 CSV 解析通过
 `asyncio.to_thread` 在线程池执行；预读器自身是**串行扫描 worker**（逐份打开、等完再
 claim 下一份），额度 = 最多主动扫描的文件数。这是一个可解释的预算模型；并发预读池、
@@ -71,7 +97,24 @@ docker compose up --build -d drill-api
 2. 打开 `POST /api/query` → **Try it out**；
 3. 填 `region = "华东"`、`preload_quota = 3` → **Execute**；
 4. 查看 200 响应中的 `stores`（4 家入选店销售额）、`detail_reads`（实际发起过读取的
-   明细文件及阶段/扣费/成败）、`elapsed_ms` 与 `attempts` 时间线、`preload_summary`。
+   明细文件及阶段/扣费/成败/实读字节数）、`elapsed_ms` 与 `attempts` 时间线、
+   `preload_summary`。
+
+**增量汇总演示**（另开一个终端改数据，容器只读挂载宿主机 `./data`，宿主机改动即生效）：
+
+```bash
+# a. /docs 里先 POST /control/cache/reset，再连查两次 /api/query（华东, q=0）：
+#    第一次每店 read_mode=full、bytes_read≈95KB；第二次 total_bytes_read=0
+# b. 补录 3 条流水到 S001，再查 -> S001 只读新增的一百多字节
+python3 scripts/mutate_sales.py append --store S001 --rows 3
+# c. 写半截行（无换行）-> 查询不计入；再补 \r\n -> 下次续读整行计入
+python3 scripts/mutate_sales.py partial --store S003 --text "S003-O002001,S003,2026-12-07,拿铁,2,33.30"
+python3 scripts/mutate_sales.py partial --store S003 --text "\r\n"
+# d. 同名等长原子换档 -> 再查 S001 read_mode=full 整份重算
+python3 scripts/mutate_sales.py replace --store S001 --keep-size
+# e. GET /control/cache 看各店 已汇总偏移/世代/累计值；玩完恢复基线：
+python3 scripts/generate_data.py   # 然后在 /docs 调 POST /control/cache/reset
+```
 
 其他场景预设：`clear`、`dim_late`、`shard_fail`、`detail_selected_fail`、
 `selected_fail_during_preload`、`bad_unselected_preload`（说明见
@@ -100,7 +143,11 @@ python3 -m uvicorn app.main:app --host 127.0.0.1 --port 8000
 # 服务启动后，跑额度矩阵 + 4 类故障核对，产物在 artifacts/
 python3 scripts/drill_matrix.py http://127.0.0.1:8000
 
-# 测试（10 个端到端用例，含额度扣费、失败语义、参数校验）
+# 增量汇总试跑：分段补录 / 半截行 / 同名等长换档 / 并发换档 / 读失败 / 坏行
+# （会真实改动 --data-dir 下的明细，结束时自动恢复基线数据）
+python3 scripts/drill_incremental.py http://127.0.0.1:8000 --data-dir ./data
+
+# 测试（24 个端到端用例，含额度扣费、失败语义、增量汇总、并发换档）
 python3 -m pytest tests/ -q
 ```
 
@@ -110,6 +157,11 @@ python3 -m pytest tests/ -q
 - `artifacts/drill_results.md`：自动生成的矩阵表与 7 项语义核对；
 - `artifacts/case_*.json`：入选明细失败、预读中失败、未入选坏文件、分片故障、基线的完整响应；
 - `artifacts/summary.json`：全部结构化结果。
+
+`scripts/drill_incremental.py` 产出：
+
+- `artifacts/incremental_q*.json`：每个增量步骤的完整响应（含 `bytes_read`/`read_mode`）；
+- `artifacts/incremental_results.md` / `incremental_summary.json`：13 项核对与结构化结果。
 
 在 Compose 网络内跑演练容器：
 
@@ -142,11 +194,12 @@ q≥4 不再降耗时，只会多扫最终不入选的 S007（或因候选耗尽
 ## 7. 目录结构
 
 ```
-app/            FastAPI 应用：main 路由 / models / config / faults / dim / sales / orchestrator / scenarios
-scripts/        generate_data.py（造数）、drill_matrix.py（演练矩阵）、run_drill.sh（一键）
-tests/          pytest 端到端语义测试（10 个）
+app/            FastAPI 应用：main 路由 / models / config / faults / dim / sales(增量汇总缓存) / orchestrator / scenarios
+scripts/        generate_data.py（造数）、drill_matrix.py（演练矩阵）、drill_incremental.py（增量试跑）、
+                mutate_sales.py（补录/换档/坏行工具）、run_drill.sh（一键）
+tests/          pytest 端到端语义测试（24 个：查询流程 10 + 增量汇总 14）
 data/           确定性演练数据（生成产物，已随仓库提供）
-artifacts/      最近一次实跑的矩阵、用例响应与报告
+artifacts/      最近一次实跑的矩阵、增量试跑、用例响应与报告
 Dockerfile      python:3.12-slim + 依赖 + 构建期造数
 docker-compose.yml  drill-api（8000 端口、健康检查、只读挂载 data）+ 可选 drill 演练容器
 REPORT.md       收尾核对：已实现功能 / 实测结果 / 待补项

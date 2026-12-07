@@ -1,47 +1,145 @@
-INFO:     Started server process [330]
+INFO:     Started server process [333]
 INFO:     Waiting for application startup.
 INFO:     Application startup complete.
 INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
-INFO:     127.0.0.1:40080 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:40090 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:40106 - "POST /control/reset HTTP/1.1" 200 OK
-INFO:     127.0.0.1:40118 - "POST /control/scenarios/dim_late HTTP/1.1" 200 OK
-INFO:     127.0.0.1:40124 - "POST /api/query HTTP/1.1" 200 OK
-INFO:     127.0.0.1:55826 - "POST /api/query HTTP/1.1" 200 OK
-INFO:     127.0.0.1:55834 - "POST /api/query HTTP/1.1" 200 OK
-INFO:     127.0.0.1:55838 - "POST /api/query HTTP/1.1" 200 OK
-INFO:     127.0.0.1:55854 - "POST /api/query HTTP/1.1" 200 OK
-INFO:     127.0.0.1:55862 - "POST /api/query HTTP/1.1" 200 OK
-INFO:     127.0.0.1:55868 - "POST /api/query HTTP/1.1" 200 OK
-INFO:     127.0.0.1:52312 - "POST /control/reset HTTP/1.1" 200 OK
-INFO:     127.0.0.1:52318 - "POST /control/scenarios/detail_selected_fail HTTP/1.1" 200 OK
-INFO:     127.0.0.1:52330 - "POST /api/query HTTP/1.1" 502 Bad Gateway
-INFO:     127.0.0.1:52346 - "POST /control/reset HTTP/1.1" 200 OK
-INFO:     127.0.0.1:52348 - "POST /control/scenarios/selected_fail_during_preload HTTP/1.1" 200 OK
-INFO:     127.0.0.1:52360 - "POST /api/query HTTP/1.1" 502 Bad Gateway
-INFO:     127.0.0.1:52372 - "POST /control/reset HTTP/1.1" 200 OK
-INFO:     127.0.0.1:52380 - "POST /control/scenarios/bad_unselected_preload HTTP/1.1" 200 OK
-INFO:     127.0.0.1:52390 - "POST /api/query HTTP/1.1" 200 OK
-INFO:     127.0.0.1:52392 - "POST /control/reset HTTP/1.1" 200 OK
-INFO:     127.0.0.1:52408 - "POST /control/scenarios/shard_fail HTTP/1.1" 200 OK
-INFO:     127.0.0.1:52412 - "POST /api/query HTTP/1.1" 502 Bad Gateway
-INFO:     127.0.0.1:52418 - "POST /control/reset HTTP/1.1" 200 OK
-INFO:     127.0.0.1:52422 - "POST /api/query HTTP/1.1" 200 OK
-INFO:     127.0.0.1:52436 - "POST /control/reset HTTP/1.1" 200 OK
-INFO:     127.0.0.1:35142 - "POST /control/reset HTTP/1.1" 200 OK
-INFO:     127.0.0.1:35156 - "POST /control/scenarios/dim_late HTTP/1.1" 200 OK
-INFO:     127.0.0.1:35164 - "POST /api/query HTTP/1.1" 200 OK
-INFO:     127.0.0.1:35168 - "POST /api/query HTTP/1.1" 200 OK
-INFO:     127.0.0.1:35180 - "POST /api/query HTTP/1.1" 200 OK
-INFO:     127.0.0.1:35200 - "POST /api/query HTTP/1.1" 200 OK
-INFO:     127.0.0.1:56552 - "POST /api/query HTTP/1.1" 200 OK
-INFO:     127.0.0.1:56558 - "POST /api/query HTTP/1.1" 200 OK
-INFO:     127.0.0.1:56572 - "POST /api/query HTTP/1.1" 200 OK
-INFO:     127.0.0.1:56586 - "POST /control/reset HTTP/1.1" 200 OK
-INFO:     127.0.0.1:48808 - "GET /openapi.json HTTP/1.1" 200 OK
-INFO:     127.0.0.1:48820 - "POST /api/query HTTP/1.1" 200 OK
-INFO:     127.0.0.1:48826 - "POST /api/query HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:47952 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47956 - "GET /docs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47962 - "GET /openapi.json HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51770 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51780 - "POST /control/reset HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51796 - "POST /control/scenarios/dim_late HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51804 - "POST /api/query HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51808 - "POST /api/query HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51814 - "POST /api/query HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51828 - "POST /api/query HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42318 - "POST /api/query HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42326 - "POST /api/query HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42340 - "POST /api/query HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42344 - "POST /control/reset HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42350 - "POST /control/scenarios/detail_selected_fail HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42352 - "POST /api/query HTTP/1.1" 502 Bad Gateway
+INFO:     127.0.0.1:42354 - "POST /control/reset HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42368 - "POST /control/scenarios/selected_fail_during_preload HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42382 - "POST /api/query HTTP/1.1" 502 Bad Gateway
+INFO:     127.0.0.1:42386 - "POST /control/reset HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42402 - "POST /control/scenarios/bad_unselected_preload HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42406 - "POST /api/query HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42410 - "POST /control/reset HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42420 - "POST /control/scenarios/shard_fail HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42430 - "POST /api/query HTTP/1.1" 502 Bad Gateway
+INFO:     127.0.0.1:42446 - "POST /control/reset HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42448 - "POST /api/query HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42456 - "POST /control/reset HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59722 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59724 - "POST /control/reset HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59740 - "POST /control/cache/reset HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59750 - "POST /api/query HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59756 - "POST /api/query HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59766 - "POST /api/query HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59774 - "POST /api/query HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59788 - "GET /control/cache HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59798 - "GET /control/cache HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59800 - "POST /api/query HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57766 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57770 - "POST /control/reset HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57776 - "POST /control/cache/reset HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57784 - "POST /api/query HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57786 - "POST /api/query HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57788 - "POST /api/query HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57800 - "POST /api/query HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57812 - "GET /control/cache HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57826 - "GET /control/cache HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57832 - "POST /api/query HTTP/1.1" 502 Bad Gateway
+INFO:     127.0.0.1:39074 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39076 - "POST /control/reset HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39090 - "POST /control/cache/reset HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39104 - "POST /api/query HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39108 - "POST /api/query HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39122 - "POST /api/query HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39128 - "POST /api/query HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39130 - "GET /control/cache HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39132 - "GET /control/cache HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39138 - "POST /api/query HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39146 - "POST /api/query HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39154 - "PUT /control/details/S005 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39170 - "POST /api/query HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39182 - "POST /api/query HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39196 - "PUT /control/details/S005 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39202 - "POST /api/query HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39208 - "GET /control/cache HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39222 - "GET /control/cache HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39232 - "PUT /control/details/S008 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39246 - "POST /api/query HTTP/1.1" 502 Bad Gateway
+INFO:     127.0.0.1:39254 - "GET /control/cache HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39260 - "GET /control/cache HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39270 - "PUT /control/details/S008 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39274 - "POST /api/query HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39276 - "GET /control/cache HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39282 - "POST /control/reset HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39292 - "POST /control/cache/reset HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39300 - "POST /api/query HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55834 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55838 - "POST /control/reset HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55848 - "POST /control/cache/reset HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55858 - "POST /api/query HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55860 - "POST /api/query HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55870 - "POST /api/query HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55882 - "POST /api/query HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55890 - "GET /control/cache HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55892 - "GET /control/cache HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55894 - "POST /api/query HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55906 - "POST /api/query HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55910 - "PUT /control/details/S005 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55924 - "POST /api/query HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55930 - "POST /api/query HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55942 - "PUT /control/details/S005 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55944 - "POST /api/query HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55946 - "GET /control/cache HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55952 - "GET /control/cache HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55964 - "PUT /control/details/S008 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55978 - "POST /api/query HTTP/1.1" 502 Bad Gateway
+INFO:     127.0.0.1:55986 - "GET /control/cache HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55996 - "GET /control/cache HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55998 - "PUT /control/details/S008 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56014 - "POST /api/query HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56026 - "GET /control/cache HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56040 - "POST /api/query HTTP/1.1" 502 Bad Gateway
+INFO:     127.0.0.1:56050 - "GET /control/cache HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56066 - "GET /control/cache HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56082 - "POST /api/query HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56098 - "POST /control/reset HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56102 - "POST /control/cache/reset HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56116 - "POST /api/query HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41928 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41934 - "POST /control/reset HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41950 - "POST /control/scenarios/dim_late HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41952 - "POST /api/query HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41958 - "POST /api/query HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33024 - "POST /api/query HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33038 - "POST /api/query HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33052 - "POST /api/query HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33060 - "POST /api/query HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33064 - "POST /api/query HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33074 - "POST /control/reset HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33076 - "POST /control/scenarios/detail_selected_fail HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33078 - "POST /api/query HTTP/1.1" 502 Bad Gateway
+INFO:     127.0.0.1:33084 - "POST /control/reset HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33098 - "POST /control/scenarios/selected_fail_during_preload HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33106 - "POST /api/query HTTP/1.1" 502 Bad Gateway
+INFO:     127.0.0.1:33120 - "POST /control/reset HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33122 - "POST /control/scenarios/bad_unselected_preload HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33136 - "POST /api/query HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57508 - "POST /control/reset HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57518 - "POST /control/scenarios/shard_fail HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57532 - "POST /api/query HTTP/1.1" 502 Bad Gateway
+INFO:     127.0.0.1:57546 - "POST /control/reset HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57556 - "POST /api/query HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57558 - "POST /control/reset HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57434 - "POST /control/cache/reset HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57448 - "POST /api/query HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57464 - "POST /api/query HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57466 - "GET /control/cache HTTP/1.1" 200 OK
 INFO:     Shutting down
 INFO:     Waiting for application shutdown.
 INFO:     Application shutdown complete.
-INFO:     Finished server process [330]
+INFO:     Finished server process [333]
