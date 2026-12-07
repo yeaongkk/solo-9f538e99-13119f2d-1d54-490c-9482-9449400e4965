@@ -1,0 +1,47 @@
+INFO:     Started server process [330]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:40080 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40090 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40106 - "POST /control/reset HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40118 - "POST /control/scenarios/dim_late HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40124 - "POST /api/query HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55826 - "POST /api/query HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55834 - "POST /api/query HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55838 - "POST /api/query HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55854 - "POST /api/query HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55862 - "POST /api/query HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55868 - "POST /api/query HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52312 - "POST /control/reset HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52318 - "POST /control/scenarios/detail_selected_fail HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52330 - "POST /api/query HTTP/1.1" 502 Bad Gateway
+INFO:     127.0.0.1:52346 - "POST /control/reset HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52348 - "POST /control/scenarios/selected_fail_during_preload HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52360 - "POST /api/query HTTP/1.1" 502 Bad Gateway
+INFO:     127.0.0.1:52372 - "POST /control/reset HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52380 - "POST /control/scenarios/bad_unselected_preload HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52390 - "POST /api/query HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52392 - "POST /control/reset HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52408 - "POST /control/scenarios/shard_fail HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52412 - "POST /api/query HTTP/1.1" 502 Bad Gateway
+INFO:     127.0.0.1:52418 - "POST /control/reset HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52422 - "POST /api/query HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52436 - "POST /control/reset HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35142 - "POST /control/reset HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35156 - "POST /control/scenarios/dim_late HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35164 - "POST /api/query HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35168 - "POST /api/query HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35180 - "POST /api/query HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35200 - "POST /api/query HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56552 - "POST /api/query HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56558 - "POST /api/query HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56572 - "POST /api/query HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56586 - "POST /control/reset HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48808 - "GET /openapi.json HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48820 - "POST /api/query HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48826 - "POST /api/query HTTP/1.1" 422 Unprocessable Entity
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [330]

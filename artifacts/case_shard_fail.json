@@ -1,0 +1,104 @@
+{
+  "ok": false,
+  "query_id": "9202394dd3d9",
+  "region": "华东",
+  "preload_quota": 0,
+  "elapsed_ms": 50.63,
+  "error": "维表分片读取失败，整次查询中止：维表分片 1 读取失败（故障注入 fail=true）",
+  "failed_targets": [
+    "1"
+  ],
+  "attempts": [
+    {
+      "seq": 1,
+      "target_type": "dim_shard",
+      "target": "0",
+      "phase": "dim",
+      "quota_charged": false,
+      "ok": true,
+      "start_offset_ms": 0.23,
+      "duration_ms": 0.32,
+      "error": null
+    },
+    {
+      "seq": 2,
+      "target_type": "detail",
+      "target": "S001",
+      "phase": "confirmed",
+      "quota_charged": false,
+      "ok": true,
+      "start_offset_ms": 0.59,
+      "duration_ms": 5.6,
+      "error": null
+    },
+    {
+      "seq": 3,
+      "target_type": "detail",
+      "target": "S005",
+      "phase": "confirmed",
+      "quota_charged": false,
+      "ok": true,
+      "start_offset_ms": 0.61,
+      "duration_ms": 11.14,
+      "error": null
+    },
+    {
+      "seq": 4,
+      "target_type": "detail",
+      "target": "S003",
+      "phase": "confirmed",
+      "quota_charged": false,
+      "ok": true,
+      "start_offset_ms": 0.6,
+      "duration_ms": 18.66,
+      "error": null
+    },
+    {
+      "seq": 5,
+      "target_type": "dim_shard",
+      "target": "1",
+      "phase": "dim",
+      "quota_charged": false,
+      "ok": false,
+      "start_offset_ms": 0.3,
+      "duration_ms": 50.19,
+      "error": "DimShardError: 维表分片 1 读取失败（故障注入 fail=true）"
+    }
+  ],
+  "detail_reads": [
+    {
+      "store_id": "S001",
+      "file_name": "S001.csv",
+      "detail_file": "/workspace/data/sales/S001.csv",
+      "phase": "confirmed",
+      "quota_charged": false,
+      "ok": true,
+      "selected_after_dim": true,
+      "duration_ms": 5.6,
+      "error": null
+    },
+    {
+      "store_id": "S003",
+      "file_name": "S003.csv",
+      "detail_file": "/workspace/data/sales/S003.csv",
+      "phase": "confirmed",
+      "quota_charged": false,
+      "ok": true,
+      "selected_after_dim": true,
+      "duration_ms": 18.66,
+      "error": null
+    },
+    {
+      "store_id": "S005",
+      "file_name": "S005.csv",
+      "detail_file": "/workspace/data/sales/S005.csv",
+      "phase": "confirmed",
+      "quota_charged": false,
+      "ok": true,
+      "selected_after_dim": true,
+      "duration_ms": 11.14,
+      "error": null
+    }
+  ],
+  "quota_used": 0
+}

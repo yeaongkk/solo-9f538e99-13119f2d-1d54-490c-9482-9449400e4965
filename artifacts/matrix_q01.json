@@ -1,0 +1,195 @@
+{
+  "ok": true,
+  "query_id": "baf436f419ed",
+  "region": "华东",
+  "preload_quota": 1,
+  "elapsed_ms": 1766.84,
+  "dim_barrier_ms": 1500.47,
+  "preload_wall_ms": 259.66,
+  "selected_count": 4,
+  "total_sales_amount": 770936.28,
+  "stores": [
+    {
+      "store_id": "S001",
+      "store_name": "华东-上海静安寺店",
+      "region": "华东",
+      "sales_amount": 196103.04,
+      "order_count": 2000,
+      "detail_file": "/workspace/data/sales/S001.csv",
+      "file_name": "S001.csv",
+      "read_phase": "preload",
+      "quota_charged": true,
+      "read_duration_ms": 259.57,
+      "cache_hit": true
+    },
+    {
+      "store_id": "S003",
+      "store_name": "华东-杭州西湖店",
+      "region": "华东",
+      "sales_amount": 190792.81,
+      "order_count": 2000,
+      "detail_file": "/workspace/data/sales/S003.csv",
+      "file_name": "S003.csv",
+      "read_phase": "confirmed",
+      "quota_charged": false,
+      "read_duration_ms": 258.85,
+      "cache_hit": false
+    },
+    {
+      "store_id": "S005",
+      "store_name": "华东-南京新街口店",
+      "region": "华东",
+      "sales_amount": 197125.14,
+      "order_count": 2000,
+      "detail_file": "/workspace/data/sales/S005.csv",
+      "file_name": "S005.csv",
+      "read_phase": "confirmed",
+      "quota_charged": false,
+      "read_duration_ms": 266.17,
+      "cache_hit": false
+    },
+    {
+      "store_id": "S008",
+      "store_name": "华东-苏州工业园店",
+      "region": "华东",
+      "sales_amount": 186915.29,
+      "order_count": 2000,
+      "detail_file": "/workspace/data/sales/S008.csv",
+      "file_name": "S008.csv",
+      "read_phase": "confirmed",
+      "quota_charged": false,
+      "read_duration_ms": 255.41,
+      "cache_hit": false
+    }
+  ],
+  "read_files": [
+    "S001.csv",
+    "S003.csv",
+    "S005.csv",
+    "S008.csv"
+  ],
+  "detail_reads": [
+    {
+      "store_id": "S001",
+      "file_name": "S001.csv",
+      "detail_file": "/workspace/data/sales/S001.csv",
+      "phase": "preload",
+      "quota_charged": true,
+      "ok": true,
+      "selected_after_dim": true,
+      "duration_ms": 259.57,
+      "error": null
+    },
+    {
+      "store_id": "S003",
+      "file_name": "S003.csv",
+      "detail_file": "/workspace/data/sales/S003.csv",
+      "phase": "confirmed",
+      "quota_charged": false,
+      "ok": true,
+      "selected_after_dim": true,
+      "duration_ms": 258.85,
+      "error": null
+    },
+    {
+      "store_id": "S005",
+      "file_name": "S005.csv",
+      "detail_file": "/workspace/data/sales/S005.csv",
+      "phase": "confirmed",
+      "quota_charged": false,
+      "ok": true,
+      "selected_after_dim": true,
+      "duration_ms": 266.17,
+      "error": null
+    },
+    {
+      "store_id": "S008",
+      "file_name": "S008.csv",
+      "detail_file": "/workspace/data/sales/S008.csv",
+      "phase": "confirmed",
+      "quota_charged": false,
+      "ok": true,
+      "selected_after_dim": true,
+      "duration_ms": 255.41,
+      "error": null
+    }
+  ],
+  "attempts": [
+    {
+      "seq": 1,
+      "target_type": "dim_shard",
+      "target": "1",
+      "phase": "dim",
+      "quota_charged": false,
+      "ok": true,
+      "start_offset_ms": 0.33,
+      "duration_ms": 200.43,
+      "error": null
+    },
+    {
+      "seq": 2,
+      "target_type": "detail",
+      "target": "S001",
+      "phase": "preload",
+      "quota_charged": true,
+      "ok": true,
+      "start_offset_ms": 0.35,
+      "duration_ms": 259.57,
+      "error": null
+    },
+    {
+      "seq": 3,
+      "target_type": "detail",
+      "target": "S008",
+      "phase": "confirmed",
+      "quota_charged": false,
+      "ok": true,
+      "start_offset_ms": 200.83,
+      "duration_ms": 255.41,
+      "error": null
+    },
+    {
+      "seq": 4,
+      "target_type": "dim_shard",
+      "target": "0",
+      "phase": "dim",
+      "quota_charged": false,
+      "ok": true,
+      "start_offset_ms": 0.31,
+      "duration_ms": 1500.02,
+      "error": null
+    },
+    {
+      "seq": 5,
+      "target_type": "detail",
+      "target": "S003",
+      "phase": "confirmed",
+      "quota_charged": false,
+      "ok": true,
+      "start_offset_ms": 1500.38,
+      "duration_ms": 258.85,
+      "error": null
+    },
+    {
+      "seq": 6,
+      "target_type": "detail",
+      "target": "S005",
+      "phase": "confirmed",
+      "quota_charged": false,
+      "ok": true,
+      "start_offset_ms": 1500.4,
+      "duration_ms": 266.17,
+      "error": null
+    }
+  ],
+  "preload_summary": {
+    "quota_limit": 1,
+    "quota_used": 1,
+    "preload_attempts": 1,
+    "preload_ok": 1,
+    "preload_failed": 0,
+    "useful_preloads": 1,
+    "wasted_attempts": 0,
+    "quota_remaining": 0
+  }
+}

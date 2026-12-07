@@ -1,0 +1,42 @@
+INFO:     Started server process [463]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:47792 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47796 - "GET /openapi.json HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47812 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47826 - "POST /control/reset HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47832 - "POST /control/scenarios/dim_late HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47834 - "POST /api/query HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47850 - "POST /api/query HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47852 - "POST /api/query HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47862 - "POST /api/query HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47870 - "POST /api/query HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53864 - "POST /api/query HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53880 - "POST /api/query HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53884 - "POST /control/reset HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53894 - "POST /control/scenarios/detail_selected_fail HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53904 - "POST /api/query HTTP/1.1" 502 Bad Gateway
+INFO:     127.0.0.1:53916 - "POST /control/reset HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53928 - "POST /control/scenarios/selected_fail_during_preload HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53942 - "POST /api/query HTTP/1.1" 502 Bad Gateway
+INFO:     127.0.0.1:53944 - "POST /control/reset HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53958 - "POST /control/scenarios/bad_unselected_preload HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53972 - "POST /api/query HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53980 - "POST /control/reset HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53994 - "POST /control/scenarios/shard_fail HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54006 - "POST /api/query HTTP/1.1" 502 Bad Gateway
+INFO:     127.0.0.1:54018 - "POST /control/reset HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54026 - "POST /api/query HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54038 - "POST /control/reset HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54064 - "POST /control/reset HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54066 - "PUT /control/shards/0 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54076 - "POST /api/query HTTP/1.1" 502 Bad Gateway
+INFO:     127.0.0.1:54092 - "POST /control/reset HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56214 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37350 - "GET /docs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37366 - "GET /health HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [463]

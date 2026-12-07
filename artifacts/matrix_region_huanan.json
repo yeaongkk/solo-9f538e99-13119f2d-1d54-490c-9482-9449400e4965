@@ -1,0 +1,86 @@
+[
+  {
+    "q": 0,
+    "status": 200,
+    "elapsed": 1761.23,
+    "used": 0,
+    "useful": 0,
+    "wasted": 0,
+    "selected": [
+      "S004",
+      "S007"
+    ]
+  },
+  {
+    "q": 1,
+    "status": 200,
+    "elapsed": 1757.65,
+    "used": 1,
+    "useful": 0,
+    "wasted": 1,
+    "selected": [
+      "S004",
+      "S007"
+    ]
+  },
+  {
+    "q": 2,
+    "status": 200,
+    "elapsed": 1759.77,
+    "used": 2,
+    "useful": 0,
+    "wasted": 2,
+    "selected": [
+      "S004",
+      "S007"
+    ]
+  },
+  {
+    "q": 3,
+    "status": 200,
+    "elapsed": 1761.09,
+    "used": 3,
+    "useful": 0,
+    "wasted": 3,
+    "selected": [
+      "S004",
+      "S007"
+    ]
+  },
+  {
+    "q": 4,
+    "status": 200,
+    "elapsed": 1501.4,
+    "used": 4,
+    "useful": 1,
+    "wasted": 3,
+    "selected": [
+      "S004",
+      "S007"
+    ]
+  },
+  {
+    "q": 5,
+    "status": 200,
+    "elapsed": 1502.23,
+    "used": 4,
+    "useful": 1,
+    "wasted": 3,
+    "selected": [
+      "S004",
+      "S007"
+    ]
+  },
+  {
+    "q": 6,
+    "status": 200,
+    "elapsed": 1501.4,
+    "used": 4,
+    "useful": 1,
+    "wasted": 3,
+    "selected": [
+      "S004",
+      "S007"
+    ]
+  }
+]

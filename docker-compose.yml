@@ -1,0 +1,46 @@
+# 门店维表迟到 × 预读额度演练
+# 启动：docker compose up --build
+# 访问：http://localhost:8000/docs
+# 跑自动化演练矩阵（在宿主机，需 python3 标准库即可）：
+#   python3 scripts/drill_matrix.py http://localhost:8000
+# 或在 Compose 网络内跑一次性演练容器：
+#   docker compose --profile drill run --rm drill python scripts/drill_matrix.py http://drill-api:8000
+services:
+  drill-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: store-preload-drill:latest
+    container_name: store-preload-drill
+    ports:
+      - "8000:8000"
+    environment:
+      - DRILL_DATA_DIR=/app/data
+      - API_HOST=0.0.0.0
+      - API_PORT=8000
+    # 挂载宿主机生成的数据，便于直接核对 CSV；容器内只读使用。
+    # 首次启动前请先执行：python3 scripts/generate_data.py
+    volumes:
+      - ./data:/app/data:ro
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3).status==200 else 1)"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+      start_period: 10s
+    restart: unless-stopped
+
+  drill:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: store-preload-drill:latest
+    profiles: ["drill"]
+    depends_on:
+      drill-api:
+        condition: service_healthy
+    environment:
+      - DRILL_DATA_DIR=/app/data
+    command: ["python", "scripts/drill_matrix.py", "http://drill-api:8000", "--out", "/app/artifacts"]
+    volumes:
+      - ./artifacts:/app/artifacts

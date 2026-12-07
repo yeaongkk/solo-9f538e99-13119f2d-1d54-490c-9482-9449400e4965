@@ -1,0 +1,5 @@
+store_id,store_name,region,shard,status
+S001,华东-上海静安寺店,华东,0,active
+S003,华东-杭州西湖店,华东,0,active
+S005,华东-南京新街口店,华东,0,active
+S007,华南-深圳福田店,华南,0,active

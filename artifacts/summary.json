@@ -1,0 +1,957 @@
+{
+  "started_at": "2026-12-06T13:50:53.670115+00:00",
+  "base_url": "http://127.0.0.1:8000",
+  "region": "华东",
+  "cases": {
+    "matrix_q0": {
+      "status": 200,
+      "row": {
+        "quota": 0,
+        "http_status": 200,
+        "api_elapsed_ms": 1774.77,
+        "client_wall_ms": 1777.2,
+        "dim_barrier_ms": 1501.31,
+        "preload_wall_ms": 0.01,
+        "quota_used": 0,
+        "preload_attempts": 0,
+        "useful_preloads": 0,
+        "wasted_attempts": 0,
+        "preload_failed": 0,
+        "selected_count": 4,
+        "total_sales": 770936.28
+      }
+    },
+    "matrix_q1": {
+      "status": 200,
+      "row": {
+        "quota": 1,
+        "http_status": 200,
+        "api_elapsed_ms": 1766.84,
+        "client_wall_ms": 1768.7,
+        "dim_barrier_ms": 1500.47,
+        "preload_wall_ms": 259.66,
+        "quota_used": 1,
+        "preload_attempts": 1,
+        "useful_preloads": 1,
+        "wasted_attempts": 0,
+        "preload_failed": 0,
+        "selected_count": 4,
+        "total_sales": 770936.28
+      }
+    },
+    "matrix_q2": {
+      "status": 200,
+      "row": {
+        "quota": 2,
+        "http_status": 200,
+        "api_elapsed_ms": 1758.73,
+        "client_wall_ms": 1760.6,
+        "dim_barrier_ms": 1500.54,
+        "preload_wall_ms": 515.5,
+        "quota_used": 2,
+        "preload_attempts": 2,
+        "useful_preloads": 2,
+        "wasted_attempts": 0,
+        "preload_failed": 0,
+        "selected_count": 4,
+        "total_sales": 770936.28
+      }
+    },
+    "matrix_q3": {
+      "status": 200,
+      "row": {
+        "quota": 3,
+        "http_status": 200,
+        "api_elapsed_ms": 1501.3,
+        "client_wall_ms": 1503.0,
+        "dim_barrier_ms": 1501.18,
+        "preload_wall_ms": 769.27,
+        "quota_used": 3,
+        "preload_attempts": 3,
+        "useful_preloads": 3,
+        "wasted_attempts": 0,
+        "preload_failed": 0,
+        "selected_count": 4,
+        "total_sales": 770936.28
+      }
+    },
+    "matrix_q4": {
+      "status": 200,
+      "row": {
+        "quota": 4,
+        "http_status": 200,
+        "api_elapsed_ms": 1500.43,
+        "client_wall_ms": 1502.3,
+        "dim_barrier_ms": 1500.21,
+        "preload_wall_ms": 1027.56,
+        "quota_used": 4,
+        "preload_attempts": 4,
+        "useful_preloads": 3,
+        "wasted_attempts": 1,
+        "preload_failed": 0,
+        "selected_count": 4,
+        "total_sales": 770936.28
+      }
+    },
+    "matrix_q5": {
+      "status": 200,
+      "row": {
+        "quota": 5,
+        "http_status": 200,
+        "api_elapsed_ms": 1500.31,
+        "client_wall_ms": 1502.5,
+        "dim_barrier_ms": 1500.08,
+        "preload_wall_ms": 1023.15,
+        "quota_used": 4,
+        "preload_attempts": 4,
+        "useful_preloads": 3,
+        "wasted_attempts": 1,
+        "preload_failed": 0,
+        "selected_count": 4,
+        "total_sales": 770936.28
+      }
+    },
+    "matrix_q6": {
+      "status": 200,
+      "row": {
+        "quota": 6,
+        "http_status": 200,
+        "api_elapsed_ms": 1502.0,
+        "client_wall_ms": 1503.9,
+        "dim_barrier_ms": 1501.79,
+        "preload_wall_ms": 1024.9,
+        "quota_used": 4,
+        "preload_attempts": 4,
+        "useful_preloads": 3,
+        "wasted_attempts": 1,
+        "preload_failed": 0,
+        "selected_count": 4,
+        "total_sales": 770936.28
+      }
+    },
+    "detail_selected_fail": {
+      "status": 502,
+      "body": {
+        "ok": false,
+        "query_id": "5a8310c7a80d",
+        "region": "华东",
+        "preload_quota": 0,
+        "elapsed_ms": 16.67,
+        "error": "入选门店明细读取失败，整次查询报错：S003",
+        "failed_targets": [
+          "S003"
+        ],
+        "attempts": [
+          {
+            "seq": 1,
+            "target_type": "dim_shard",
+            "target": "1",
+            "phase": "dim",
+            "quota_charged": false,
+            "ok": true,
+            "start_offset_ms": 0.4,
+            "duration_ms": 0.44,
+            "error": null
+          },
+          {
+            "seq": 2,
+            "target_type": "dim_shard",
+            "target": "0",
+            "phase": "dim",
+            "quota_charged": false,
+            "ok": true,
+            "start_offset_ms": 0.33,
+            "duration_ms": 0.79,
+            "error": null
+          },
+          {
+            "seq": 3,
+            "target_type": "detail",
+            "target": "S003",
+            "phase": "confirmed",
+            "quota_charged": false,
+            "ok": false,
+            "start_offset_ms": 1.16,
+            "duration_ms": 0.02,
+            "error": "DetailReadError: 明细文件 S003.csv 读取失败（故障注入 fail=true）"
+          },
+          {
+            "seq": 4,
+            "target_type": "detail",
+            "target": "S001",
+            "phase": "confirmed",
+            "quota_charged": false,
+            "ok": true,
+            "start_offset_ms": 1.14,
+            "duration_ms": 15.38,
+            "error": null
+          },
+          {
+            "seq": 5,
+            "target_type": "detail",
+            "target": "S005",
+            "phase": "confirmed",
+            "quota_charged": false,
+            "ok": true,
+            "start_offset_ms": 1.16,
+            "duration_ms": 15.34,
+            "error": null
+          },
+          {
+            "seq": 6,
+            "target_type": "detail",
+            "target": "S008",
+            "phase": "confirmed",
+            "quota_charged": false,
+            "ok": true,
+            "start_offset_ms": 0.89,
+            "duration_ms": 15.7,
+            "error": null
+          }
+        ],
+        "detail_reads": [
+          {
+            "store_id": "S001",
+            "file_name": "S001.csv",
+            "detail_file": "/workspace/data/sales/S001.csv",
+            "phase": "confirmed",
+            "quota_charged": false,
+            "ok": true,
+            "selected_after_dim": true,
+            "duration_ms": 15.38,
+            "error": null
+          },
+          {
+            "store_id": "S003",
+            "file_name": "S003.csv",
+            "detail_file": "/workspace/data/sales/S003.csv",
+            "phase": "confirmed",
+            "quota_charged": false,
+            "ok": false,
+            "selected_after_dim": true,
+            "duration_ms": 0.02,
+            "error": "DetailReadError: 明细文件 S003.csv 读取失败（故障注入 fail=true）"
+          },
+          {
+            "store_id": "S005",
+            "file_name": "S005.csv",
+            "detail_file": "/workspace/data/sales/S005.csv",
+            "phase": "confirmed",
+            "quota_charged": false,
+            "ok": true,
+            "selected_after_dim": true,
+            "duration_ms": 15.34,
+            "error": null
+          },
+          {
+            "store_id": "S008",
+            "file_name": "S008.csv",
+            "detail_file": "/workspace/data/sales/S008.csv",
+            "phase": "confirmed",
+            "quota_charged": false,
+            "ok": true,
+            "selected_after_dim": true,
+            "duration_ms": 15.7,
+            "error": null
+          }
+        ],
+        "quota_used": 0
+      }
+    },
+    "selected_fail_during_preload": {
+      "status": 502,
+      "body": {
+        "ok": false,
+        "query_id": "2ab667e6407a",
+        "region": "华东",
+        "preload_quota": 3,
+        "elapsed_ms": 900.51,
+        "error": "入选门店明细读取失败，整次查询报错：S003",
+        "failed_targets": [
+          "S003"
+        ],
+        "attempts": [
+          {
+            "seq": 1,
+            "target_type": "dim_shard",
+            "target": "1",
+            "phase": "dim",
+            "quota_charged": false,
+            "ok": true,
+            "start_offset_ms": 0.35,
+            "duration_ms": 80.54,
+            "error": null
+          },
+          {
+            "seq": 2,
+            "target_type": "detail",
+            "target": "S001",
+            "phase": "preload",
+            "quota_charged": true,
+            "ok": true,
+            "start_offset_ms": 0.36,
+            "duration_ms": 157.44,
+            "error": null
+          },
+          {
+            "seq": 3,
+            "target_type": "detail",
+            "target": "S003",
+            "phase": "preload",
+            "quota_charged": true,
+            "ok": false,
+            "start_offset_ms": 157.86,
+            "duration_ms": 0.02,
+            "error": "DetailReadError: 明细文件 S003.csv 读取失败（故障注入 fail=true）"
+          },
+          {
+            "seq": 4,
+            "target_type": "detail",
+            "target": "S008",
+            "phase": "confirmed",
+            "quota_charged": false,
+            "ok": true,
+            "start_offset_ms": 80.94,
+            "duration_ms": 154.97,
+            "error": null
+          },
+          {
+            "seq": 5,
+            "target_type": "detail",
+            "target": "S005",
+            "phase": "preload",
+            "quota_charged": true,
+            "ok": true,
+            "start_offset_ms": 157.93,
+            "duration_ms": 153.7,
+            "error": null
+          },
+          {
+            "seq": 6,
+            "target_type": "dim_shard",
+            "target": "0",
+            "phase": "dim",
+            "quota_charged": false,
+            "ok": true,
+            "start_offset_ms": 0.33,
+            "duration_ms": 900.02,
+            "error": null
+          }
+        ],
+        "detail_reads": [
+          {
+            "store_id": "S001",
+            "file_name": "S001.csv",
+            "detail_file": "/workspace/data/sales/S001.csv",
+            "phase": "preload",
+            "quota_charged": true,
+            "ok": true,
+            "selected_after_dim": true,
+            "duration_ms": 157.44,
+            "error": null
+          },
+          {
+            "store_id": "S003",
+            "file_name": "S003.csv",
+            "detail_file": "/workspace/data/sales/S003.csv",
+            "phase": "preload",
+            "quota_charged": true,
+            "ok": false,
+            "selected_after_dim": true,
+            "duration_ms": 0.02,
+            "error": "DetailReadError: 明细文件 S003.csv 读取失败（故障注入 fail=true）"
+          },
+          {
+            "store_id": "S005",
+            "file_name": "S005.csv",
+            "detail_file": "/workspace/data/sales/S005.csv",
+            "phase": "preload",
+            "quota_charged": true,
+            "ok": true,
+            "selected_after_dim": true,
+            "duration_ms": 153.7,
+            "error": null
+          },
+          {
+            "store_id": "S008",
+            "file_name": "S008.csv",
+            "detail_file": "/workspace/data/sales/S008.csv",
+            "phase": "confirmed",
+            "quota_charged": false,
+            "ok": true,
+            "selected_after_dim": true,
+            "duration_ms": 154.97,
+            "error": null
+          }
+        ],
+        "quota_used": 3
+      }
+    },
+    "bad_unselected": {
+      "status": 200,
+      "body": {
+        "ok": true,
+        "query_id": "545bcefcc4a0",
+        "region": "华东",
+        "preload_quota": 4,
+        "elapsed_ms": 1401.41,
+        "dim_barrier_ms": 1401.25,
+        "preload_wall_ms": 765.93,
+        "selected_count": 4,
+        "total_sales_amount": 770936.28,
+        "stores": [
+          {
+            "store_id": "S001",
+            "store_name": "华东-上海静安寺店",
+            "region": "华东",
+            "sales_amount": 196103.04,
+            "order_count": 2000,
+            "detail_file": "/workspace/data/sales/S001.csv",
+            "file_name": "S001.csv",
+            "read_phase": "preload",
+            "quota_charged": true,
+            "read_duration_ms": 255.66,
+            "cache_hit": true
+          },
+          {
+            "store_id": "S003",
+            "store_name": "华东-杭州西湖店",
+            "region": "华东",
+            "sales_amount": 190792.81,
+            "order_count": 2000,
+            "detail_file": "/workspace/data/sales/S003.csv",
+            "file_name": "S003.csv",
+            "read_phase": "preload",
+            "quota_charged": true,
+            "read_duration_ms": 255.87,
+            "cache_hit": true
+          },
+          {
+            "store_id": "S005",
+            "store_name": "华东-南京新街口店",
+            "region": "华东",
+            "sales_amount": 197125.14,
+            "order_count": 2000,
+            "detail_file": "/workspace/data/sales/S005.csv",
+            "file_name": "S005.csv",
+            "read_phase": "preload",
+            "quota_charged": true,
+            "read_duration_ms": 254.11,
+            "cache_hit": true
+          },
+          {
+            "store_id": "S008",
+            "store_name": "华东-苏州工业园店",
+            "region": "华东",
+            "sales_amount": 186915.29,
+            "order_count": 2000,
+            "detail_file": "/workspace/data/sales/S008.csv",
+            "file_name": "S008.csv",
+            "read_phase": "confirmed",
+            "quota_charged": false,
+            "read_duration_ms": 258.84,
+            "cache_hit": false
+          }
+        ],
+        "read_files": [
+          "S001.csv",
+          "S003.csv",
+          "S005.csv",
+          "S007.csv",
+          "S008.csv"
+        ],
+        "detail_reads": [
+          {
+            "store_id": "S001",
+            "file_name": "S001.csv",
+            "detail_file": "/workspace/data/sales/S001.csv",
+            "phase": "preload",
+            "quota_charged": true,
+            "ok": true,
+            "selected_after_dim": true,
+            "duration_ms": 255.66,
+            "error": null
+          },
+          {
+            "store_id": "S003",
+            "file_name": "S003.csv",
+            "detail_file": "/workspace/data/sales/S003.csv",
+            "phase": "preload",
+            "quota_charged": true,
+            "ok": true,
+            "selected_after_dim": true,
+            "duration_ms": 255.87,
+            "error": null
+          },
+          {
+            "store_id": "S005",
+            "file_name": "S005.csv",
+            "detail_file": "/workspace/data/sales/S005.csv",
+            "phase": "preload",
+            "quota_charged": true,
+            "ok": true,
+            "selected_after_dim": true,
+            "duration_ms": 254.11,
+            "error": null
+          },
+          {
+            "store_id": "S007",
+            "file_name": "S007.csv",
+            "detail_file": "/workspace/data/sales/S007.csv",
+            "phase": "preload",
+            "quota_charged": true,
+            "ok": false,
+            "selected_after_dim": false,
+            "duration_ms": 0.02,
+            "error": "DetailReadError: 明细文件 S007.csv 读取失败（故障注入 fail=true）"
+          },
+          {
+            "store_id": "S008",
+            "file_name": "S008.csv",
+            "detail_file": "/workspace/data/sales/S008.csv",
+            "phase": "confirmed",
+            "quota_charged": false,
+            "ok": true,
+            "selected_after_dim": true,
+            "duration_ms": 258.84,
+            "error": null
+          }
+        ],
+        "attempts": [
+          {
+            "seq": 1,
+            "target_type": "dim_shard",
+            "target": "1",
+            "phase": "dim",
+            "quota_charged": false,
+            "ok": true,
+            "start_offset_ms": 0.3,
+            "duration_ms": 100.75,
+            "error": null
+          },
+          {
+            "seq": 2,
+            "target_type": "detail",
+            "target": "S001",
+            "phase": "preload",
+            "quota_charged": true,
+            "ok": true,
+            "start_offset_ms": 0.31,
+            "duration_ms": 255.66,
+            "error": null
+          },
+          {
+            "seq": 3,
+            "target_type": "detail",
+            "target": "S008",
+            "phase": "confirmed",
+            "quota_charged": false,
+            "ok": true,
+            "start_offset_ms": 101.1,
+            "duration_ms": 258.84,
+            "error": null
+          },
+          {
+            "seq": 4,
+            "target_type": "detail",
+            "target": "S003",
+            "phase": "preload",
+            "quota_charged": true,
+            "ok": true,
+            "start_offset_ms": 256.04,
+            "duration_ms": 255.87,
+            "error": null
+          },
+          {
+            "seq": 5,
+            "target_type": "detail",
+            "target": "S005",
+            "phase": "preload",
+            "quota_charged": true,
+            "ok": true,
+            "start_offset_ms": 511.98,
+            "duration_ms": 254.11,
+            "error": null
+          },
+          {
+            "seq": 6,
+            "target_type": "detail",
+            "target": "S007",
+            "phase": "preload",
+            "quota_charged": true,
+            "ok": false,
+            "start_offset_ms": 766.17,
+            "duration_ms": 0.02,
+            "error": "DetailReadError: 明细文件 S007.csv 读取失败（故障注入 fail=true）"
+          },
+          {
+            "seq": 7,
+            "target_type": "dim_shard",
+            "target": "0",
+            "phase": "dim",
+            "quota_charged": false,
+            "ok": true,
+            "start_offset_ms": 0.28,
+            "duration_ms": 1400.88,
+            "error": null
+          }
+        ],
+        "preload_summary": {
+          "quota_limit": 4,
+          "quota_used": 4,
+          "preload_attempts": 4,
+          "preload_ok": 3,
+          "preload_failed": 1,
+          "useful_preloads": 3,
+          "wasted_attempts": 1,
+          "quota_remaining": 0
+        }
+      }
+    },
+    "shard_fail": {
+      "status": 502,
+      "body": {
+        "ok": false,
+        "query_id": "9202394dd3d9",
+        "region": "华东",
+        "preload_quota": 0,
+        "elapsed_ms": 50.63,
+        "error": "维表分片读取失败，整次查询中止：维表分片 1 读取失败（故障注入 fail=true）",
+        "failed_targets": [
+          "1"
+        ],
+        "attempts": [
+          {
+            "seq": 1,
+            "target_type": "dim_shard",
+            "target": "0",
+            "phase": "dim",
+            "quota_charged": false,
+            "ok": true,
+            "start_offset_ms": 0.23,
+            "duration_ms": 0.32,
+            "error": null
+          },
+          {
+            "seq": 2,
+            "target_type": "detail",
+            "target": "S001",
+            "phase": "confirmed",
+            "quota_charged": false,
+            "ok": true,
+            "start_offset_ms": 0.59,
+            "duration_ms": 5.6,
+            "error": null
+          },
+          {
+            "seq": 3,
+            "target_type": "detail",
+            "target": "S005",
+            "phase": "confirmed",
+            "quota_charged": false,
+            "ok": true,
+            "start_offset_ms": 0.61,
+            "duration_ms": 11.14,
+            "error": null
+          },
+          {
+            "seq": 4,
+            "target_type": "detail",
+            "target": "S003",
+            "phase": "confirmed",
+            "quota_charged": false,
+            "ok": true,
+            "start_offset_ms": 0.6,
+            "duration_ms": 18.66,
+            "error": null
+          },
+          {
+            "seq": 5,
+            "target_type": "dim_shard",
+            "target": "1",
+            "phase": "dim",
+            "quota_charged": false,
+            "ok": false,
+            "start_offset_ms": 0.3,
+            "duration_ms": 50.19,
+            "error": "DimShardError: 维表分片 1 读取失败（故障注入 fail=true）"
+          }
+        ],
+        "detail_reads": [
+          {
+            "store_id": "S001",
+            "file_name": "S001.csv",
+            "detail_file": "/workspace/data/sales/S001.csv",
+            "phase": "confirmed",
+            "quota_charged": false,
+            "ok": true,
+            "selected_after_dim": true,
+            "duration_ms": 5.6,
+            "error": null
+          },
+          {
+            "store_id": "S003",
+            "file_name": "S003.csv",
+            "detail_file": "/workspace/data/sales/S003.csv",
+            "phase": "confirmed",
+            "quota_charged": false,
+            "ok": true,
+            "selected_after_dim": true,
+            "duration_ms": 18.66,
+            "error": null
+          },
+          {
+            "store_id": "S005",
+            "file_name": "S005.csv",
+            "detail_file": "/workspace/data/sales/S005.csv",
+            "phase": "confirmed",
+            "quota_charged": false,
+            "ok": true,
+            "selected_after_dim": true,
+            "duration_ms": 11.14,
+            "error": null
+          }
+        ],
+        "quota_used": 0
+      }
+    },
+    "normal_baseline": {
+      "status": 200,
+      "body": {
+        "ok": true,
+        "query_id": "2f3b205ef4ec",
+        "region": "华东",
+        "preload_quota": 3,
+        "elapsed_ms": 32.02,
+        "dim_barrier_ms": 21.43,
+        "preload_wall_ms": 21.07,
+        "selected_count": 4,
+        "total_sales_amount": 770936.28,
+        "stores": [
+          {
+            "store_id": "S001",
+            "store_name": "华东-上海静安寺店",
+            "region": "华东",
+            "sales_amount": 196103.04,
+            "order_count": 2000,
+            "detail_file": "/workspace/data/sales/S001.csv",
+            "file_name": "S001.csv",
+            "read_phase": "preload",
+            "quota_charged": true,
+            "read_duration_ms": 20.97,
+            "cache_hit": true
+          },
+          {
+            "store_id": "S003",
+            "store_name": "华东-杭州西湖店",
+            "region": "华东",
+            "sales_amount": 190792.81,
+            "order_count": 2000,
+            "detail_file": "/workspace/data/sales/S003.csv",
+            "file_name": "S003.csv",
+            "read_phase": "confirmed",
+            "quota_charged": false,
+            "read_duration_ms": 20.55,
+            "cache_hit": false
+          },
+          {
+            "store_id": "S005",
+            "store_name": "华东-南京新街口店",
+            "region": "华东",
+            "sales_amount": 197125.14,
+            "order_count": 2000,
+            "detail_file": "/workspace/data/sales/S005.csv",
+            "file_name": "S005.csv",
+            "read_phase": "confirmed",
+            "quota_charged": false,
+            "read_duration_ms": 20.68,
+            "cache_hit": false
+          },
+          {
+            "store_id": "S008",
+            "store_name": "华东-苏州工业园店",
+            "region": "华东",
+            "sales_amount": 186915.29,
+            "order_count": 2000,
+            "detail_file": "/workspace/data/sales/S008.csv",
+            "file_name": "S008.csv",
+            "read_phase": "confirmed",
+            "quota_charged": false,
+            "read_duration_ms": 10.47,
+            "cache_hit": false
+          }
+        ],
+        "read_files": [
+          "S001.csv",
+          "S003.csv",
+          "S005.csv",
+          "S008.csv"
+        ],
+        "detail_reads": [
+          {
+            "store_id": "S001",
+            "file_name": "S001.csv",
+            "detail_file": "/workspace/data/sales/S001.csv",
+            "phase": "preload",
+            "quota_charged": true,
+            "ok": true,
+            "selected_after_dim": true,
+            "duration_ms": 20.97,
+            "error": null
+          },
+          {
+            "store_id": "S003",
+            "file_name": "S003.csv",
+            "detail_file": "/workspace/data/sales/S003.csv",
+            "phase": "confirmed",
+            "quota_charged": false,
+            "ok": true,
+            "selected_after_dim": true,
+            "duration_ms": 20.55,
+            "error": null
+          },
+          {
+            "store_id": "S005",
+            "file_name": "S005.csv",
+            "detail_file": "/workspace/data/sales/S005.csv",
+            "phase": "confirmed",
+            "quota_charged": false,
+            "ok": true,
+            "selected_after_dim": true,
+            "duration_ms": 20.68,
+            "error": null
+          },
+          {
+            "store_id": "S008",
+            "file_name": "S008.csv",
+            "detail_file": "/workspace/data/sales/S008.csv",
+            "phase": "confirmed",
+            "quota_charged": false,
+            "ok": true,
+            "selected_after_dim": true,
+            "duration_ms": 10.47,
+            "error": null
+          }
+        ],
+        "attempts": [
+          {
+            "seq": 1,
+            "target_type": "dim_shard",
+            "target": "0",
+            "phase": "dim",
+            "quota_charged": false,
+            "ok": true,
+            "start_offset_ms": 0.26,
+            "duration_ms": 0.39,
+            "error": null
+          },
+          {
+            "seq": 2,
+            "target_type": "detail",
+            "target": "S003",
+            "phase": "confirmed",
+            "quota_charged": false,
+            "ok": true,
+            "start_offset_ms": 0.68,
+            "duration_ms": 20.55,
+            "error": null
+          },
+          {
+            "seq": 3,
+            "target_type": "dim_shard",
+            "target": "1",
+            "phase": "dim",
+            "quota_charged": false,
+            "ok": true,
+            "start_offset_ms": 0.32,
+            "duration_ms": 20.96,
+            "error": null
+          },
+          {
+            "seq": 4,
+            "target_type": "detail",
+            "target": "S001",
+            "phase": "preload",
+            "quota_charged": true,
+            "ok": true,
+            "start_offset_ms": 0.35,
+            "duration_ms": 20.97,
+            "error": null
+          },
+          {
+            "seq": 5,
+            "target_type": "detail",
+            "target": "S005",
+            "phase": "confirmed",
+            "quota_charged": false,
+            "ok": true,
+            "start_offset_ms": 0.69,
+            "duration_ms": 20.68,
+            "error": null
+          },
+          {
+            "seq": 6,
+            "target_type": "detail",
+            "target": "S008",
+            "phase": "confirmed",
+            "quota_charged": false,
+            "ok": true,
+            "start_offset_ms": 21.3,
+            "duration_ms": 10.47,
+            "error": null
+          }
+        ],
+        "preload_summary": {
+          "quota_limit": 3,
+          "quota_used": 1,
+          "preload_attempts": 1,
+          "preload_ok": 1,
+          "preload_failed": 0,
+          "useful_preloads": 1,
+          "wasted_attempts": 0,
+          "quota_remaining": 2
+        }
+      }
+    }
+  },
+  "knee_quota": 3,
+  "best_elapsed_ms": 1500.31,
+  "checks": [
+    {
+      "name": "额度矩阵全部查询成功",
+      "ok": true,
+      "detail": "7/7 个额度返回 200"
+    },
+    {
+      "name": "入选明细 S003 失败 -> 整次查询 502",
+      "ok": true,
+      "detail": "http=502, failed_targets=['S003'], error=入选门店明细读取失败，整次查询报错：S003"
+    },
+    {
+      "name": "预读阶段失败的入选店 S003 -> 502 且失败尝试扣额度",
+      "ok": true,
+      "detail": "http=502, quota_used=3, S003 attempt={'seq': 3, 'target_type': 'detail', 'target': 'S003', 'phase': 'preload', 'quota_charged': True, 'ok': False, 'start_offset_ms': 157.86, 'duration_ms': 0.02, 'error': 'DetailReadError: 明细文件 S003.csv 读取失败（故障注入 fail=true）'}"
+    },
+    {
+      "name": "未入选坏文件 S007 预读失败但查询成功",
+      "ok": true,
+      "detail": "http=200, selected=['S001', 'S003', 'S005', 'S008'], S007_read={'store_id': 'S007', 'file_name': 'S007.csv', 'detail_file': '/workspace/data/sales/S007.csv', 'phase': 'preload', 'quota_charged': True, 'ok': False, 'selected_after_dim': False, 'duration_ms': 0.02, 'error': 'DetailReadError: 明细文件 S007.csv 读取失败（故障注入 fail=true）'}"
+    },
+    {
+      "name": "销售额与生成的地面真值一致",
+      "ok": true,
+      "detail": "api_total=770936.28, expected_华东=770936.28"
+    },
+    {
+      "name": "维表分片 1 故障 -> 整次查询 502",
+      "ok": true,
+      "detail": "http=502, failed_targets=['1'], dim1_attempt_ok=False"
+    },
+    {
+      "name": "无故障基线查询成功",
+      "ok": true,
+      "detail": "http=200, elapsed=32.02ms"
+    }
+  ],
+  "finished_at": "2026-12-06T13:51:07.424413+00:00"
+}

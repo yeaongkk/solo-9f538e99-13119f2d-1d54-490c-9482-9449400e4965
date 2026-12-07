@@ -1,0 +1,5 @@
+store_id,store_name,region,shard,status
+S002,华北-北京望京店,华北,1,active
+S004,华南-广州天河店,华南,1,active
+S006,华北-天津和平路店,华北,1,active
+S008,华东-苏州工业园店,华东,1,active
